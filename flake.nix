@@ -27,6 +27,13 @@
             steam-fetcher.overlay
             self.overlays.default
           ];
+
+          config.allowUnfreePredicate =
+            pkg:
+            builtins.elem (nixpkgs.lib.getName pkg) [
+              "valheim-server"
+              "steamworks-sdk-redist"
+            ];
         };
       lintersFor =
         system:
@@ -63,9 +70,32 @@
           pkgs = pkgsFor system;
         in
         {
+          package = self.packages.${system}.default;
+
           fmt = pkgs.runCommandLocal "nixfmt-check" { } ''
             ${pkgs.nixfmt}/bin/nixfmt --check $(find ${./.} -name '*.nix') > $out
           '';
+
+          module-eval =
+            let
+              pkgs = pkgsFor system;
+              nixos = nixpkgs.lib.nixosSystem {
+                inherit system;
+                modules = [
+                  self.nixosModules.default
+                  {
+                    nixpkgs.pkgs = pkgs;
+                    system.stateVersion = "25.05";
+
+                    services.valheim = {
+                      enable = true;
+                      serverName = "check";
+                    };
+                  }
+                ];
+              };
+            in
+            nixos.config.systemd.units."valheim.service".unit;
         }
       );
 
@@ -85,6 +115,7 @@
           pkgs = pkgsFor system;
         in
         {
+          default = pkgs.valheim-server;
           valheim-server = pkgs.valheim-server;
           valheim-server-unwrapped = pkgs.valheim-server-unwrapped;
         }

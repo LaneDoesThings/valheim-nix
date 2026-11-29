@@ -10,8 +10,8 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) name;
     appId = "896660";
     depotId = "896661";
-    manifestId = "6965848522742639928";
-    hash = "sha256-pVk0OhYFwLUJqm/wn4cudkBzaUiL32m/0ZoJ6L3x3+M=";
+    manifestId = "6134427154880338224";
+    hash = "sha256-jn28cEi6DCAQXvFEt3LtP+N6AnScoMx8uzdXAE/fHLs=";
   };
 
   # Skip phases that don't apply to prebuilt binaries.

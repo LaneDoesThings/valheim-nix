@@ -5,13 +5,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   name = "valheim-server";
-  version = "1.0.21";
+  version = "1.0.31";
   src = fetchSteam {
     inherit (finalAttrs) name;
     appId = "896660";
     depotId = "896661";
-    manifestId = "6134427154880338224";
-    hash = "sha256-jn28cEi6DCAQXvFEt3LtP+N6AnScoMx8uzdXAE/fHLs=";
+    manifestId = "4030636686672900410";
+    hash = "sha256-A/tv6cBTB41zehT9zdx5GdfoTZ7DQ+5dtexq4omKLss=";
   };
 
   # Skip phases that don't apply to prebuilt binaries.

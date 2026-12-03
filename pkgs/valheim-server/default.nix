@@ -5,7 +5,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   name = "valheim-server";
-  version = "1.0.31";
+  version = "1.0.32";
   src = fetchSteam {
     inherit (finalAttrs) name;
     appId = "896660";
